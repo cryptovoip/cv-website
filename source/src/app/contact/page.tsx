@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, MapPin, Send, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Contact() {
     const [formData, setFormData] = useState({
@@ -11,6 +11,13 @@ export default function Contact() {
         email: "",
         message: ""
     });
+    // Arriving from a course "Enroll" button (/contact?course=voice-ai-engineering): start the message for them.
+    useEffect(() => {
+        const course = new URLSearchParams(window.location.search).get("course");
+        if (course === "voice-ai-engineering") {
+            setFormData((f) => f.message ? f : { ...f, message: "Hi, I'd like to join the founding cohort of the Voice AI Engineering course (SIP to production voice agents). Please send me the enrollment details." });
+        }
+    }, []);
     const [status, setStatus] = useState<{ type: 'success' | 'error' | null, message: string }>({ type: null, message: "" });
     const [isSubmitting, setIsSubmitting] = useState(false);
 
