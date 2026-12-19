@@ -9,6 +9,7 @@ import {
   CheckCircle, ArrowRight, ChevronRight, Monitor,
   MapPin, Layers, Network, Activity, Star, Briefcase,
 } from "lucide-react";
+import VoiceAiCourse from "@/components/VoiceAiCourse";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -301,6 +302,14 @@ export default function Trainings() {
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+            <a
+              href="#voice-ai-course"
+              className="group mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-white/12 bg-white/6 py-1.5 pl-1.5 pr-4 text-sm text-gray-200 hover:border-primary/50 transition"
+            >
+              <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-black">NEW</span>
+              Voice AI Engineering course · enrollment open
+              <ArrowRight className="w-4 h-4 text-primary transition group-hover:translate-x-0.5" />
+            </a>
             <span className="inline-flex items-center gap-2 py-1 px-4 rounded-full bg-primary/15 text-primary border border-primary/30 text-xs font-bold mb-6 tracking-widest uppercase">
               <GraduationCap className="w-3.5 h-3.5" /> Expert-Led · Hands-On · Market-Ready
             </span>
@@ -356,6 +365,8 @@ export default function Trainings() {
           </div>
         </div>
       </section>
+
+      <VoiceAiCourse />
 
       {/* ── Course Tracks ────────────────────────────────────────────────── */}
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
