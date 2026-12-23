@@ -1,0 +1,17 @@
+{
+  // Mirrors the live "cryptovoip-site" Worker settings (read from Cloudflare on 2026-12-20).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cryptovoip-site",
+  "main": "worker.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "run_worker_first": ["/trainings/voice-ai/*"] },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "cryptovoip-site" }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "cryptovoip.in", "custom_domain": true },
+    { "pattern": "www.cryptovoip.in", "custom_domain": true }
+  ]
+  // Secrets CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL, RESEND_API_KEY already exist on the Worker and are kept on deploy.
+}
